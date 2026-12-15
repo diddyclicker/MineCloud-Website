@@ -1,18 +1,20 @@
 
+import Stripe from "stripe";
+
+const plans = {
+  basic: {
+    name: "MineCloud Basic",
+    amount: 299,
+  },
+  "self-setup": {
+    name: "MineCloud Self-Setup",
+    amount: 199,
+  },
+};
+
 export async function POST(request) {
   try {
     const { plan, discord } = await request.json();
-
-    const plans = {
-      basic: {
-        name: "MineCloud Basic",
-        price: "2.99",
-      },
-      "self-setup": {
-        name: "MineCloud Self-Setup",
-        price: "1.99",
-      },
-    };
 
     if (!plans[plan]) {
       return Response.json(
@@ -32,60 +34,52 @@ export async function POST(request) {
       );
     }
 
-    const apiKey = process.env.MOLLIE_API_KEY;
+    const secretKey = process.env.STRIPE_SECRET_KEY;
     const siteUrl = process.env.SITE_URL;
 
-    if (!apiKey || !siteUrl) {
+    if (!secretKey || !siteUrl) {
       return Response.json(
-        { error: "Payment system is not configured yet." },
+        { error: "Stripe is not configured yet." },
         { status: 500 }
       );
     }
 
+    const stripe = new Stripe(secretKey);
     const selectedPlan = plans[plan];
 
-    const paymentResponse = await fetch(
-      "https://api.mollie.com/v2/payments",
-      {
-        method: "POST",
-        headers: {
-          Authorization: `Bearer ${apiKey}`,
-          "Content-Type": "application/json",
+    const session = await stripe.checkout.sessions.create({
+      mode: "payment",
+
+      line_items: [
+        {
+          price_data: {
+            currency: "eur",
+            product_data: {
+              name: selectedPlan.name,
+            },
+            unit_amount: selectedPlan.amount,
+          },
+          quantity: 1,
         },
-        body: JSON.stringify({
-          amount: {
-            currency: "EUR",
-            value: selectedPlan.price,
-          },
-          description: selectedPlan.name,
-          redirectUrl: `${siteUrl}/payment-result`,
-          method: ["ideal", "paypal"],
-          metadata: {
-            plan,
-            discord: discord.trim(),
-          },
-        }),
-      }
-    );
+      ],
 
-    const payment = await paymentResponse.json();
+      success_url: `${siteUrl}/payment-result?session_id={CHECKOUT_SESSION_ID}`,
+      cancel_url: `${siteUrl}/checkout?plan=${plan}`,
 
-    if (!paymentResponse.ok) {
-      console.error("Mollie error:", payment);
-      return Response.json(
-        { error: "Could not create payment." },
-        { status: 502 }
-      );
-    }
+      metadata: {
+        plan,
+        discord: discord.trim(),
+      },
+    });
 
     return Response.json({
-      checkoutUrl: payment._links.checkout.href,
+      checkoutUrl: session.url,
     });
   } catch (error) {
-    console.error(error);
+    console.error("Stripe error:", error);
 
     return Response.json(
-      { error: "Something went wrong." },
+      { error: "Could not create Stripe checkout." },
       { status: 500 }
     );
   }
