@@ -64,13 +64,15 @@ export default function Home() {
         </div>
 
         <div className="hero-art">
-          <div className="cloud">☁️</div>
-          <div className="minecraft-block">▦</div>
-          <div className="art-caption">
-            <span className="online-dot" />
-            READY FOR YOUR NEXT WORLD
-          </div>
-        </div>
+  <div className="hero-glow"></div>
+  <div className="hero-content-card">
+    <span className="online-dot"></span>
+    MINECLOUD HOSTING
+    <h2>Built for your next adventure.</h2>
+    <p>Simple. Affordable. Reliable.</p>
+    <span className="hero-tag">MINECRAFT SERVER HOSTING</span>
+  </div>
+</div>
       </section>
 
       <section className="features" id="features">
