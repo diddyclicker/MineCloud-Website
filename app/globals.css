@@ -327,3 +327,47 @@ footer {
     gap: 20px;
   }
 }
+
+.hero-art {
+  position: relative;
+  overflow: hidden;
+  min-height: 360px;
+  background: linear-gradient(145deg, #102746, #091321);
+  border: 1px solid #24466e;
+}
+
+.hero-glow {
+  position: absolute;
+  width: 280px;
+  height: 280px;
+  background: #287cff;
+  filter: blur(130px);
+  opacity: 0.3;
+}
+
+.hero-content-card {
+  position: relative;
+  z-index: 1;
+  padding: 45px;
+}
+
+.hero-content-card h2 {
+  font-size: 38px;
+  line-height: 1.15;
+  margin-top: 30px;
+}
+
+.hero-content-card p {
+  color: #a7bad3;
+}
+
+.hero-tag {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 9px 13px;
+  border: 1px solid #31547b;
+  border-radius: 7px;
+  color: #8dbdff;
+  font-size: 10px;
+  letter-spacing: 2px;
+}
