@@ -24,7 +24,7 @@ const plans = [
 ];
 
 export default function Home() {
-  const discord = "https://discord.gg/YOUR_INVITE";
+  const discord = "https://discord.gg/hpfuPJDJBg";
 
   return (
     <main>
