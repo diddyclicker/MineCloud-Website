@@ -33,6 +33,7 @@ export default function Home() {
           <img src="/logo.png" alt="MineCloud" />
           <span>MineCloud</span>
         </a>
+
         <div className="nav-links">
           <a href="#features">Features</a>
           <a href="#pricing">Pricing</a>
@@ -44,19 +45,23 @@ export default function Home() {
       <section className="hero">
         <div className="hero-content">
           <div className="pill">☁️ YOUR MINECRAFT HOSTING</div>
+
           <h1>
             Your world.
             <br />
             <span>Our cloud.</span>
           </h1>
+
           <p>
             Simple and affordable Minecraft server hosting.
             Get your server started with MineCloud.
           </p>
+
           <div className="hero-buttons">
             <a href="#pricing" className="primary-button">
               View Plans →
             </a>
+
             <a href={discord} className="secondary-button">
               Join Discord
             </a>
@@ -64,15 +69,21 @@ export default function Home() {
         </div>
 
         <div className="hero-art">
-  <div className="hero-glow"></div>
-  <div className="hero-content-card">
-    <span className="online-dot"></span>
-    MINECLOUD HOSTING
-    <h2>Built for your next adventure.</h2>
-    <p>Simple. Affordable. Reliable.</p>
-    <span className="hero-tag">MINECRAFT SERVER HOSTING</span>
-  </div>
-</div>
+          <div className="hero-glow"></div>
+
+          <div className="hero-content-card">
+            <span className="online-dot"></span>
+            MINECLOUD HOSTING
+
+            <h2>Built for your next adventure.</h2>
+
+            <p>Simple. Affordable. Reliable.</p>
+
+            <span className="hero-tag">
+              MINECRAFT SERVER HOSTING
+            </span>
+          </div>
+        </div>
       </section>
 
       <section className="features" id="features">
@@ -85,17 +96,25 @@ export default function Home() {
           <article className="feature-card">
             <div className="feature-icon">⚡</div>
             <h3>Simple setup</h3>
-            <p>Get started without complicated configuration.</p>
+            <p>
+              Get started without complicated configuration.
+            </p>
           </article>
+
           <article className="feature-card">
             <div className="feature-icon">☁️</div>
             <h3>Cloud hosting</h3>
-            <p>Your Minecraft server, managed through MineCloud.</p>
+            <p>
+              Your Minecraft server, managed through MineCloud.
+            </p>
           </article>
+
           <article className="feature-card">
             <div className="feature-icon">💬</div>
             <h3>Discord support</h3>
-            <p>Contact us through our Discord community.</p>
+            <p>
+              Contact us through our Discord community.
+            </p>
           </article>
         </div>
       </section>
@@ -109,19 +128,32 @@ export default function Home() {
 
         <div className="pricing-grid">
           {plans.map((plan) => (
-            <article className={`price-card ${plan.popular ? "popular" : ""}`} key={plan.name}>
-              {plan.popular && <div className="popular-label">POPULAR</div>}
+            <article
+              className={`price-card ${plan.popular ? "popular" : ""}`}
+              key={plan.name}
+            >
+              {plan.popular && (
+                <div className="popular-label">POPULAR</div>
+              )}
+
               <h3>{plan.name}</h3>
               <p>{plan.description}</p>
+
               <div className="price">
-                {plan.price}<span>/month</span>
+                {plan.price}
+                <span>/month</span>
               </div>
+
               <ul>
                 {plan.features.map((feature) => (
                   <li key={feature}>✓ {feature}</li>
                 ))}
               </ul>
-              <a href={discord} className="primary-button price-button">
+
+              <a
+                href={`/checkout?plan=${plan.name === "Basic" ? "basic" : "self-setup"}`}
+                className="primary-button price-button"
+              >
                 Order now →
               </a>
             </article>
@@ -134,17 +166,28 @@ export default function Home() {
           <span>GOT QUESTIONS?</span>
           <h2>Frequently asked questions.</h2>
         </div>
+
         <details>
           <summary>How do I order?</summary>
-          <p>Join our Discord and open a ticket to place your order.</p>
+          <p>
+            Choose a hosting plan and complete the checkout.
+            You can also contact us through Discord.
+          </p>
         </details>
+
         <details>
           <summary>Can I use my own server files?</summary>
-          <p>Yes, choose Self-Setup and provide your server ZIP for review and import.</p>
+          <p>
+            Yes, choose Self-Setup and provide your server ZIP
+            for review and import.
+          </p>
         </details>
+
         <details>
           <summary>How can I get support?</summary>
-          <p>Join our Discord and contact our support team.</p>
+          <p>
+            Join our Discord and contact our support team.
+          </p>
         </details>
       </section>
 
@@ -153,7 +196,11 @@ export default function Home() {
           <img src="/logo.png" alt="" />
           <span>MineCloud</span>
         </a>
-        <p>© {new Date().getFullYear()} MineCloud. All rights reserved.</p>
+
+        <p>
+          © {new Date().getFullYear()} MineCloud. All rights reserved.
+        </p>
+
         <a href={discord}>Join our Discord →</a>
       </footer>
     </main>

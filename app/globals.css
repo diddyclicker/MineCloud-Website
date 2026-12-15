@@ -371,3 +371,170 @@ footer {
   font-size: 10px;
   letter-spacing: 2px;
 }
+
+.checkout-page {
+  min-height: 100vh;
+  padding: 70px 20px;
+  background:
+    radial-gradient(circle at 50% 0%, #173c68, transparent 45%),
+    #080f1c;
+}
+
+.checkout-container {
+  max-width: 650px;
+  margin: auto;
+}
+
+.checkout-back {
+  color: #9aaac0;
+  font-size: 14px;
+}
+
+.checkout-heading {
+  text-align: center;
+  margin: 55px 0 35px;
+}
+
+.checkout-label {
+  color: #65a8ff;
+  font-size: 11px;
+  letter-spacing: 3px;
+  font-weight: bold;
+}
+
+.checkout-heading h1,
+.result-card h1 {
+  font-size: 38px;
+  margin: 15px 0;
+}
+
+.checkout-heading p,
+.result-card p {
+  color: #9aaac0;
+  line-height: 1.7;
+}
+
+.checkout-card {
+  background: #101d30;
+  border: 1px solid #263951;
+  border-radius: 18px;
+  padding: 30px;
+}
+
+.checkout-card label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin: 20px 0 12px;
+}
+
+.checkout-plans {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.plan-option {
+  background: #0b1626;
+  color: white;
+  border: 1px solid #34445a;
+  border-radius: 12px;
+  padding: 18px;
+  text-align: left;
+  cursor: pointer;
+}
+
+.plan-option.selected {
+  border: 2px solid #398cff;
+  background: #142b49;
+}
+
+.plan-option span,
+.plan-option strong,
+.plan-option small {
+  display: block;
+}
+
+.plan-option strong {
+  font-size: 25px;
+  margin: 12px 0 5px;
+}
+
+.plan-option small {
+  color: #9aaac0;
+}
+
+.checkout-card input {
+  width: 100%;
+  padding: 15px;
+  background: #0b1626;
+  color: white;
+  border: 1px solid #34445a;
+  border-radius: 9px;
+  outline: none;
+}
+
+.checkout-card input:focus {
+  border-color: #398cff;
+}
+
+.checkout-total {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 30px 0;
+  padding-top: 20px;
+  border-top: 1px solid #34445a;
+}
+
+.checkout-total strong {
+  font-size: 24px;
+}
+
+.checkout-submit {
+  display: block;
+  width: 100%;
+  padding: 16px;
+  text-align: center;
+  border: none;
+  border-radius: 9px;
+  background: #398cff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.checkout-submit:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.checkout-note,
+.checkout-error {
+  text-align: center;
+  font-size: 12px;
+  margin-top: 18px;
+}
+
+.checkout-note {
+  color: #8295ad;
+}
+
+.checkout-error {
+  color: #ff7777;
+}
+
+.result-card {
+  text-align: center;
+  margin-top: 100px;
+}
+
+@media (max-width: 500px) {
+  .checkout-card {
+    padding: 20px;
+  }
+
+  .checkout-plans {
+    grid-template-columns: 1fr;
+  }
+}
